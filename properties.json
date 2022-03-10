@@ -1,0 +1,1284 @@
+{
+  "streams": [
+    {
+      "tap_stream_id": "product",
+      "replication_method": "FULL_TABLE",
+      "key_properties": [
+        "Guid"
+      ],
+      "schema": {
+        "properties": {
+          "ProductCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ProductDescription": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "Barcode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "PackSize": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "Width": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "Height": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "Depth": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "Weight": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "MinStockAlertLevel": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "MaxStockAlertLevel": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ReOrderPoint": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "UnitOfMeasure": {
+            "properties": {
+              "Guid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "NeverDiminishing": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "LastCost": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "DefaultPurchasePrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "DefaultSellPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "CustomerSellPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "AverageLandPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "Obsolete": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "Notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "Images": {
+            "items": {
+              "properties": {
+                "Url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "IsDefault": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "ImageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "SellPriceTier1": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier2": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier3": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier4": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier5": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier6": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier7": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier8": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier9": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "SellPriceTier10": {
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "XeroTaxCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "XeroTaxRate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "TaxablePurchase": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "TaxableSales": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "XeroSalesTaxCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "XeroSalesTaxRate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "IsComponent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "IsAssembledProduct": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "ProductGroup": {
+            "properties": {
+              "GroupName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Guid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "LastModifiedOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "XeroSalesAccount": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "XeroCostOfGoodsAccount": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "PurchaseAccount": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "BinLocation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "Supplier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "AttributeSet": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "SourceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "SourceVariantParentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "IsSerialized": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "IsBatchTracked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "IsSellable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "MinimumSellPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "MinimumSaleQuantity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "CreatedBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "CreatedOn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "LastModifiedBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "CommerceCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "CustomsDescription": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "SupplementaryClassificationAbbreviation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ICCCountryCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "InventoryDetails": {
+            "properties": {
+              "Warehouse": {
+                "properties": {
+                  "Guid": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "WarehouseCode": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "WarehouseName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "WarehouseMinStockAlertLevel": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "WarehouseMaxStockAlertLevel": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "Guid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "LastModifiedOn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "stream": "product",
+      "metadata": [
+        {
+          "breadcrumb": [
+            "properties",
+            "ProductCode"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "ProductDescription"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Barcode"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "PackSize"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Width"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Height"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Depth"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Weight"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "MinStockAlertLevel"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "MaxStockAlertLevel"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "ReOrderPoint"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "UnitOfMeasure"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "NeverDiminishing"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "LastCost"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "DefaultPurchasePrice"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "DefaultSellPrice"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "CustomerSellPrice"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "AverageLandPrice"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Obsolete"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Notes"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Images"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "ImageUrl"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier1"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier2"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier3"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier4"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier5"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier6"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier7"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier8"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier9"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SellPriceTier10"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "XeroTaxCode"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "XeroTaxRate"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "TaxablePurchase"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "TaxableSales"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "XeroSalesTaxCode"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "XeroSalesTaxRate"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "IsComponent"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "IsAssembledProduct"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "ProductGroup"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "XeroSalesAccount"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "XeroCostOfGoodsAccount"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "PurchaseAccount"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "BinLocation"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Supplier"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "AttributeSet"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SourceId"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SourceVariantParentId"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "IsSerialized"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "IsBatchTracked"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "IsSellable"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "MinimumSellPrice"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "MinimumSaleQuantity"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "CreatedBy"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "CreatedOn"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "LastModifiedBy"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "CommerceCode"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "CustomsDescription"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "SupplementaryClassificationAbbreviation"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "ICCCountryCode"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "InventoryDetails"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "Guid"
+          ],
+          "metadata": {
+            "inclusion": "automatic",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "LastModifiedOn"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true,
+            "table-key-properties": [
+              "Guid"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
