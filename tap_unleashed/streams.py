@@ -1,6 +1,7 @@
 """Stream type classes for tap-unleashed."""
 
 from ast import Num
+from cgi import test
 from pathlib import Path
 from tokenize import Number
 from typing import Any, Dict, Optional, Union, List, Iterable
@@ -151,7 +152,16 @@ class ProductsStream(hotglueStream):
         th.Property("XeroCostOfGoodsAccount", th.StringType),
         th.Property("PurchaseAccount", th.StringType),
         th.Property("BinLocation", th.StringType),
-        th.Property("Supplier", th.StringType),
+        th.Property("Supplier", 
+        th.ObjectType(
+            th.Property("Guid", th.StringType),
+            th.Property("SupplierCode", th.StringType),
+            th.Property("SupplierName", th.StringType),
+            th.Property("SupplierProductCode", th.StringType),
+            th.Property("SupplierProductDescription", th.StringType),
+            th.Property("SupplierProductPrice", th.NumberType),
+
+        )),
         th.Property("AttributeSet", th.StringType),
         th.Property("SourceId", th.StringType),
         th.Property("SourceVariantParentId", th.StringType),
@@ -399,3 +409,109 @@ class SuppliersStream(hotglueStream):
         th.Property("CreatedBy", th.StringType),
         th.Property("LastModifiedOn", th.StringType),
     ).to_dict()
+
+
+
+class PurchaseOrdersStream(hotglueStream):
+    """Define custom stream."""
+
+    name = "purchase_orders"
+    path = "/PurchaseOrders"
+    primary_keys = ["Guid"]
+    replication_key = None
+    records_jsonpath = "$.Items[*]"
+    # Optionally, you may also use `schema_filepath` in place of `schema`:
+    # schema_filepath = SCHEMAS_DIR / "users.json"
+    schema = th.PropertiesList(
+        th.Property("OrderNumber", th.StringType),
+        th.Property("OrderDate", th.StringType),
+        th.Property("RequiredDate", th.StringType),
+        th.Property("DeliveryDate", th.StringType),
+        th.Property("CompletedDate", th.StringType),
+        th.Property("Supplier", 
+        th.ObjectType(
+            th.Property("Guid", th.StringType),
+            th.Property("SupplierCode", th.StringType),
+            th.Property("SupplierName", th.StringType)
+
+        )),
+        th.Property(
+            "Currency",
+            th.ObjectType(
+                th.Property("CurrencyCode", th.StringType),
+                th.Property("Description", th.StringType),
+                th.Property("Guid", th.StringType),
+                th.Property("LastModifiedOn", th.StringType),
+            ),
+        ),
+        th.Property("SupplierRef", th.StringType),
+        th.Property("Comments", th.StringType),
+        th.Property("Printed", th.StringType),
+        th.Property("OrderStatus", th.StringType),
+        th.Property("ReceivedDate", th.StringType),
+        th.Property("DeliveryName", th.StringType),
+        th.Property("DeliveryStreetAddress", th.StringType),
+        th.Property("DeliveryStreetAddress2", th.StringType),
+        th.Property("DeliverySuburb", th.StringType),
+        th.Property("DeliveryRegion", th.StringType),
+        th.Property("DeliveryCity", th.StringType),
+        th.Property("DeliveryCountry", th.StringType),
+        th.Property("ExchangeRate", th.NumberType),
+        th.Property("TaxRate", th.NumberType),
+        th.Property("XeroTaxCode", th.StringType),
+        th.Property("SubTotal", th.NumberType),
+        th.Property("TaxTotal", th.NumberType),
+        th.Property("Total", th.NumberType),
+        th.Property("TotalVolume", th.NumberType),
+        th.Property("TotalWeight", th.NumberType),
+        th.Property("SupplierInvoiceDate", th.StringType),
+        th.Property("BCSubTotal", th.NumberType),
+        th.Property("BCTaxTotal", th.NumberType),
+        th.Property("BCTotal", th.NumberType),
+        th.Property("PurchaseOrderLines", th.ArrayType(
+            th.ObjectType(
+                th.Property("Guid", th.StringType),
+                th.Property("LineNumber", th.NumberType),
+                th.Property(
+                        "Product",
+                        th.ObjectType(
+                            th.Property("Guid", th.StringType),
+                            th.Property("ProductCode", th.StringType),
+                            th.Property("ProductDescription", th.StringType),
+                        ),
+                ),
+                th.Property("DueDate", th.StringType),
+                th.Property("DeliveryDate", th.StringType),
+                th.Property("OrderQuantity", th.NumberType),
+                th.Property("UnitPrice", th.NumberType),
+                th.Property("LineTotal", th.NumberType),
+                th.Property("BCUnitPrice", th.NumberType),
+                th.Property("BCSubTotal", th.NumberType),
+                th.Property("LineTax", th.NumberType),
+                th.Property("LastModifiedOn", th.StringType),
+                th.Property("DiscountedUnitPrice", th.NumberType),
+                th.Property("DiscountRate", th.NumberType),
+                th.Property("test", th.StringType),
+                th.Property("test", th.StringType),
+                th.Property("test", th.StringType),
+                th.Property("test", th.StringType),
+                th.Property("test", th.StringType),
+                th.Property("test", th.StringType),
+            )
+        )),
+        th.Property("Warehouse", th.ObjectType(
+            th.Property("WarehouseCode", th.StringType),
+            th.Property("WarehouseName", th.StringType),
+            th.Property("Guid", th.StringType),
+            th.Property("LastModifiedOn", th.StringType),
+        )),
+        th.Property("DiscountRate", th.NumberType),
+        th.Property("CreatedOn", th.StringType),
+        th.Property("LastModifiedBy", th.StringType),
+        th.Property("Guid", th.StringType),
+        th.Property("LastModifiedOn", th.StringType)
+
+    ).to_dict()
+
+
+

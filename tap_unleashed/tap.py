@@ -12,11 +12,12 @@ from tap_unleashed.streams import (
     SalesOrdersStream,
     SuppliersStream,
     StockOnHandStream,
+    PurchaseOrdersStream,
 )
 
 # TODO: Compile a list of custom stream types here
 #       OR rewrite discover_streams() below with your custom logic.
-STREAM_TYPES = [ProductsStream, SalesOrdersStream, SuppliersStream, StockOnHandStream]
+STREAM_TYPES = [ProductsStream, SalesOrdersStream, SuppliersStream, StockOnHandStream, PurchaseOrdersStream]
 
 
 class Taphotglue(Tap):
