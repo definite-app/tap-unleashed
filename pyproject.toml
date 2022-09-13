@@ -35,4 +35,4 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.scripts]
 # CLI declaration
-tap-unleashed = 'tap_unleashed.tap:Taphotglue.cli'
+tap-unleashed = 'tap_unleashed.tap:TapUnleashed.cli'

@@ -2,36 +2,47 @@
 
 from typing import List
 
-from singer_sdk import Tap, Stream
-from singer_sdk import typing as th  # JSON schema typing helpers
+from singer_sdk import Stream, Tap
+from singer_sdk import typing as th
 
-# TODO: Import your custom stream types here:
 from tap_unleashed.streams import (
-    hotglueStream,
+    ProductsStream,
+    PurchaseOrdersStream,
+    SalesOrdersStream,
+    StockOnHandStream,
+    SuppliersStream,
+)
+
+STREAM_TYPES = [
     ProductsStream,
     SalesOrdersStream,
     SuppliersStream,
     StockOnHandStream,
     PurchaseOrdersStream,
-)
-
-# TODO: Compile a list of custom stream types here
-#       OR rewrite discover_streams() below with your custom logic.
-STREAM_TYPES = [ProductsStream, SalesOrdersStream, SuppliersStream, StockOnHandStream, PurchaseOrdersStream]
+]
 
 
-class Taphotglue(Tap):
-    """hotglue tap class."""
+class TapUnleashed(Tap):
+    """Unleashed tap class."""
 
     name = "tap-unleashed"
 
-    # TODO: Update this section with the actual config values you expect:
     config_jsonschema = th.PropertiesList(
         th.Property(
             "start_date",
             th.DateTimeType,
             description="The earliest record date to sync",
-        )
+        ),
+        th.Property(
+            "api-auth-id",
+            th.StringType,
+            required=True,
+        ),
+        th.Property(
+            "api-auth-signature",
+            th.StringType,
+            required=True,
+        ),
     ).to_dict()
 
     def discover_streams(self) -> List[Stream]:
@@ -40,4 +51,4 @@ class Taphotglue(Tap):
 
 
 if __name__ == "__main__":
-    Taphotglue.cli()
+    TapUnleashed.cli()

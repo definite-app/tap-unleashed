@@ -1,22 +1,11 @@
 """Stream type classes for tap-unleashed."""
 
-from ast import Num
-from cgi import test
-from pathlib import Path
-from tokenize import Number
-from typing import Any, Dict, Optional, Union, List, Iterable
+from singer_sdk import typing as th
 
-from singer_sdk import typing as th  # JSON Schema typing helpers
-
-from tap_unleashed.client import hotglueStream
-
-# TODO: Delete this is if not using json files for schema definition
-SCHEMAS_DIR = Path(__file__).parent / Path("./schemas")
-# TODO: - Override `UsersStream` and `GroupsStream` with your own stream definition.
-#       - Copy-paste as many times as needed to create multiple stream types.
+from tap_unleashed.client import UnleashedStream
 
 
-class ProductsStream(hotglueStream):
+class ProductsStream(UnleashedStream):
     """Define custom stream."""
 
     name = "product"
@@ -24,13 +13,12 @@ class ProductsStream(hotglueStream):
     primary_keys = ["Guid"]
     replication_key = None
     records_jsonpath = "$.Items[*]"
-    # Optionally, you may also use `schema_filepath` in place of `schema`:
-    # schema_filepath = SCHEMAS_DIR / "users.json"
+
     schema = th.PropertiesList(
         th.Property("ProductCode", th.StringType),
         th.Property("ProductDescription", th.StringType),
         th.Property("Barcode", th.StringType),
-        th.Property("PackSize", th.IntegerType),
+        th.Property("PackSize", th.NumberType),
         th.Property("Width", th.NumberType),
         th.Property("Height", th.NumberType),
         th.Property("Depth", th.NumberType),
@@ -66,70 +54,70 @@ class ProductsStream(hotglueStream):
             "SellPriceTier1",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier2",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier3",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier4",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier5",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier6",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier7",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier8",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier9",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property(
             "SellPriceTier10",
             th.ObjectType(
                 th.Property("Name", th.StringType),
-                th.Property("Value", th.NumberType),
+                th.Property("Value", th.StringType),
             ),
         ),
         th.Property("XeroTaxCode", th.StringType),
@@ -152,16 +140,17 @@ class ProductsStream(hotglueStream):
         th.Property("XeroCostOfGoodsAccount", th.StringType),
         th.Property("PurchaseAccount", th.StringType),
         th.Property("BinLocation", th.StringType),
-        th.Property("Supplier", 
-        th.ObjectType(
-            th.Property("Guid", th.StringType),
-            th.Property("SupplierCode", th.StringType),
-            th.Property("SupplierName", th.StringType),
-            th.Property("SupplierProductCode", th.StringType),
-            th.Property("SupplierProductDescription", th.StringType),
-            th.Property("SupplierProductPrice", th.NumberType),
-
-        )),
+        th.Property(
+            "Supplier",
+            th.ObjectType(
+                th.Property("Guid", th.StringType),
+                th.Property("SupplierCode", th.StringType),
+                th.Property("SupplierName", th.StringType),
+                th.Property("SupplierProductCode", th.StringType),
+                th.Property("SupplierProductDescription", th.StringType),
+                th.Property("SupplierProductPrice", th.NumberType),
+            ),
+        ),
         th.Property("AttributeSet", th.StringType),
         th.Property("SourceId", th.StringType),
         th.Property("SourceVariantParentId", th.StringType),
@@ -200,7 +189,7 @@ class ProductsStream(hotglueStream):
     ).to_dict()
 
 
-class SalesOrdersStream(hotglueStream):
+class SalesOrdersStream(UnleashedStream):
     """Define custom stream."""
 
     name = "sales_order"
@@ -208,8 +197,7 @@ class SalesOrdersStream(hotglueStream):
     primary_keys = ["Guid"]
     replication_key = None
     records_jsonpath = "$.Items[*]"
-    # Optionally, you may also use `schema_filepath` in place of `schema`:
-    # schema_filepath = SCHEMAS_DIR / "users.json"
+
     schema = th.PropertiesList(
         th.Property(
             "SalesOrderLines",
@@ -291,7 +279,11 @@ class SalesOrdersStream(hotglueStream):
             ),
         ),
         th.Property("ReceivedDate", th.StringType),
-        th.Property("DeliveryContact", th.StringType),
+        th.Property("DeliveryContact", th.ObjectType(
+            th.Property("FirstName", th.StringType),
+            th.Property("Guid", th.StringType),
+            th.Property("LastName", th.StringType),
+        )),
         th.Property("DeliveryInstruction", th.StringType),
         th.Property("DeliveryName", th.StringType),
         th.Property("DeliveryStreetAddress", th.StringType),
@@ -339,7 +331,16 @@ class SalesOrdersStream(hotglueStream):
         th.Property("AllocateProduct", th.BooleanType),
         th.Property("SalesOrderGroup", th.StringType),
         th.Property("DeliveryMethod", th.StringType),
-        th.Property("SalesPerson", th.StringType),
+        th.Property(
+            "SalesPerson",
+            th.ObjectType(
+                th.Property("Email", th.StringType),
+                th.Property("FullName", th.StringType),
+                th.Property("Guid", th.StringType),
+                th.Property("LastModifiedOn", th.StringType),
+                th.Property("Obsolete", th.BooleanType),
+            ),
+        ),
         th.Property("SendAccountingJournalOnly", th.BooleanType),
         th.Property("SourceId", th.StringType),
         th.Property("CreatedBy", th.StringType),
@@ -351,7 +352,7 @@ class SalesOrdersStream(hotglueStream):
     ).to_dict()
 
 
-class StockOnHandStream(hotglueStream):
+class StockOnHandStream(UnleashedStream):
     """Define custom stream."""
 
     name = "stock_on_hand"
@@ -359,8 +360,7 @@ class StockOnHandStream(hotglueStream):
     primary_keys = ["Guid"]
     replication_key = None
     records_jsonpath = "$.Items[*]"
-    # Optionally, you may also use `schema_filepath` in place of `schema`:
-    # schema_filepath = SCHEMAS_DIR / "users.json"
+
     schema = th.PropertiesList(
         th.Property("ProductCode", th.StringType),
         th.Property("ProductDescription", th.StringType),
@@ -382,7 +382,7 @@ class StockOnHandStream(hotglueStream):
     ).to_dict()
 
 
-class SuppliersStream(hotglueStream):
+class SuppliersStream(UnleashedStream):
     """Define custom stream."""
 
     name = "supplier"
@@ -390,8 +390,7 @@ class SuppliersStream(hotglueStream):
     primary_keys = ["Guid"]
     replication_key = None
     records_jsonpath = "$.Items[*]"
-    # Optionally, you may also use `schema_filepath` in place of `schema`:
-    # schema_filepath = SCHEMAS_DIR / "users.json"
+
     schema = th.PropertiesList(
         th.Property("SupplierCode", th.StringType),
         th.Property("SupplierName", th.StringType),
@@ -411,8 +410,7 @@ class SuppliersStream(hotglueStream):
     ).to_dict()
 
 
-
-class PurchaseOrdersStream(hotglueStream):
+class PurchaseOrdersStream(UnleashedStream):
     """Define custom stream."""
 
     name = "purchase_orders"
@@ -420,21 +418,21 @@ class PurchaseOrdersStream(hotglueStream):
     primary_keys = ["Guid"]
     replication_key = None
     records_jsonpath = "$.Items[*]"
-    # Optionally, you may also use `schema_filepath` in place of `schema`:
-    # schema_filepath = SCHEMAS_DIR / "users.json"
+
     schema = th.PropertiesList(
         th.Property("OrderNumber", th.StringType),
         th.Property("OrderDate", th.StringType),
         th.Property("RequiredDate", th.StringType),
         th.Property("DeliveryDate", th.StringType),
         th.Property("CompletedDate", th.StringType),
-        th.Property("Supplier", 
-        th.ObjectType(
-            th.Property("Guid", th.StringType),
-            th.Property("SupplierCode", th.StringType),
-            th.Property("SupplierName", th.StringType)
-
-        )),
+        th.Property(
+            "Supplier",
+            th.ObjectType(
+                th.Property("Guid", th.StringType),
+                th.Property("SupplierCode", th.StringType),
+                th.Property("SupplierName", th.StringType),
+            ),
+        ),
         th.Property(
             "Currency",
             th.ObjectType(
@@ -468,50 +466,52 @@ class PurchaseOrdersStream(hotglueStream):
         th.Property("BCSubTotal", th.NumberType),
         th.Property("BCTaxTotal", th.NumberType),
         th.Property("BCTotal", th.NumberType),
-        th.Property("PurchaseOrderLines", th.ArrayType(
-            th.ObjectType(
-                th.Property("Guid", th.StringType),
-                th.Property("LineNumber", th.NumberType),
-                th.Property(
+        th.Property(
+            "PurchaseOrderLines",
+            th.ArrayType(
+                th.ObjectType(
+                    th.Property("Guid", th.StringType),
+                    th.Property("LineNumber", th.NumberType),
+                    th.Property(
                         "Product",
                         th.ObjectType(
                             th.Property("Guid", th.StringType),
                             th.Property("ProductCode", th.StringType),
                             th.Property("ProductDescription", th.StringType),
                         ),
-                ),
-                th.Property("DueDate", th.StringType),
-                th.Property("DeliveryDate", th.StringType),
-                th.Property("OrderQuantity", th.NumberType),
-                th.Property("UnitPrice", th.NumberType),
-                th.Property("LineTotal", th.NumberType),
-                th.Property("BCUnitPrice", th.NumberType),
-                th.Property("BCSubTotal", th.NumberType),
-                th.Property("LineTax", th.NumberType),
+                    ),
+                    th.Property("DueDate", th.StringType),
+                    th.Property("DeliveryDate", th.StringType),
+                    th.Property("OrderQuantity", th.NumberType),
+                    th.Property("UnitPrice", th.NumberType),
+                    th.Property("LineTotal", th.NumberType),
+                    th.Property("BCUnitPrice", th.NumberType),
+                    th.Property("BCSubTotal", th.NumberType),
+                    th.Property("LineTax", th.NumberType),
+                    th.Property("LastModifiedOn", th.StringType),
+                    th.Property("DiscountedUnitPrice", th.NumberType),
+                    th.Property("DiscountRate", th.NumberType),
+                    th.Property("test", th.StringType),
+                    th.Property("test", th.StringType),
+                    th.Property("test", th.StringType),
+                    th.Property("test", th.StringType),
+                    th.Property("test", th.StringType),
+                    th.Property("test", th.StringType),
+                )
+            ),
+        ),
+        th.Property(
+            "Warehouse",
+            th.ObjectType(
+                th.Property("WarehouseCode", th.StringType),
+                th.Property("WarehouseName", th.StringType),
+                th.Property("Guid", th.StringType),
                 th.Property("LastModifiedOn", th.StringType),
-                th.Property("DiscountedUnitPrice", th.NumberType),
-                th.Property("DiscountRate", th.NumberType),
-                th.Property("test", th.StringType),
-                th.Property("test", th.StringType),
-                th.Property("test", th.StringType),
-                th.Property("test", th.StringType),
-                th.Property("test", th.StringType),
-                th.Property("test", th.StringType),
-            )
-        )),
-        th.Property("Warehouse", th.ObjectType(
-            th.Property("WarehouseCode", th.StringType),
-            th.Property("WarehouseName", th.StringType),
-            th.Property("Guid", th.StringType),
-            th.Property("LastModifiedOn", th.StringType),
-        )),
+            ),
+        ),
         th.Property("DiscountRate", th.NumberType),
         th.Property("CreatedOn", th.StringType),
         th.Property("LastModifiedBy", th.StringType),
         th.Property("Guid", th.StringType),
-        th.Property("LastModifiedOn", th.StringType)
-
+        th.Property("LastModifiedOn", th.StringType),
     ).to_dict()
-
-
-
