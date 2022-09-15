@@ -9,9 +9,9 @@ class ProductsStream(UnleashedStream):
     """Define custom stream."""
 
     name = "product"
-    path = "/Products/Page/"
+    path = "/Products"
     primary_keys = ["Guid"]
-    replication_key = None
+    replication_key = "LastModifiedOn"
     records_jsonpath = "$.Items[*]"
 
     schema = th.PropertiesList(
@@ -133,7 +133,7 @@ class ProductsStream(UnleashedStream):
             th.ObjectType(
                 th.Property("GroupName", th.StringType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
             ),
         ),
         th.Property("XeroSalesAccount", th.StringType),
@@ -160,7 +160,7 @@ class ProductsStream(UnleashedStream):
         th.Property("MinimumSellPrice", th.NumberType),
         th.Property("MinimumSaleQuantity", th.NumberType),
         th.Property("CreatedBy", th.StringType),
-        th.Property("CreatedOn", th.StringType),
+        th.Property("CreatedOn", th.DateTimeType),
         th.Property("LastModifiedBy", th.StringType),
         th.Property("CommerceCode", th.StringType),
         th.Property("CustomsDescription", th.StringType),
@@ -185,7 +185,7 @@ class ProductsStream(UnleashedStream):
             ),
         ),
         th.Property("Guid", th.StringType),
-        th.Property("LastModifiedOn", th.StringType),
+        th.Property("LastModifiedOn", th.DateTimeType),
     ).to_dict()
 
 
@@ -193,9 +193,9 @@ class SalesOrdersStream(UnleashedStream):
     """Define custom stream."""
 
     name = "sales_order"
-    path = "/SalesOrders/Page/"
+    path = "/SalesOrders"
     primary_keys = ["Guid"]
-    replication_key = None
+    replication_key = "LastModifiedOn"
     records_jsonpath = "$.Items[*]"
 
     schema = th.PropertiesList(
@@ -213,7 +213,7 @@ class SalesOrdersStream(UnleashedStream):
                             th.Property("ProductDescription", th.StringType),
                         ),
                     ),
-                    th.Property("DueDate", th.StringType),
+                    th.Property("DueDate", th.DateTimeType),
                     th.Property("OrderQuantity", th.NumberType),
                     th.Property("UnitPrice", th.NumberType),
                     th.Property("DiscountRate", th.NumberType),
@@ -233,14 +233,14 @@ class SalesOrdersStream(UnleashedStream):
                     th.Property("SerialNumbers", th.StringType),
                     th.Property("BatchNumbers", th.StringType),
                     th.Property("Guid", th.StringType),
-                    th.Property("LastModifiedOn", th.StringType),
+                    th.Property("LastModifiedOn", th.DateTimeType),
                 )
             ),
         ),
         th.Property("OrderNumber", th.StringType),
-        th.Property("OrderDate", th.StringType),
-        th.Property("RequiredDate", th.StringType),
-        th.Property("CompletedDate", th.StringType),
+        th.Property("OrderDate", th.DateTimeType),
+        th.Property("RequiredDate", th.DateTimeType),
+        th.Property("CompletedDate", th.DateTimeType),
         th.Property("OrderStatus", th.StringType),
         th.Property(
             "Customer",
@@ -249,7 +249,7 @@ class SalesOrdersStream(UnleashedStream):
                 th.Property("CustomerName", th.StringType),
                 th.Property("CurrencyId", th.IntegerType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
             ),
         ),
         th.Property("CustomerRef", th.StringType),
@@ -275,10 +275,10 @@ class SalesOrdersStream(UnleashedStream):
                 th.Property("ContactName", th.StringType),
                 th.Property("Obsolete", th.BooleanType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
             ),
         ),
-        th.Property("ReceivedDate", th.StringType),
+        th.Property("ReceivedDate", th.DateTimeType),
         th.Property("DeliveryContact", th.ObjectType(
             th.Property("FirstName", th.StringType),
             th.Property("Guid", th.StringType),
@@ -299,7 +299,7 @@ class SalesOrdersStream(UnleashedStream):
                 th.Property("CurrencyCode", th.StringType),
                 th.Property("Description", th.StringType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
             ),
         ),
         th.Property("ExchangeRate", th.NumberType),
@@ -314,7 +314,7 @@ class SalesOrdersStream(UnleashedStream):
                 th.Property("CanApplyToRevenue", th.BooleanType),
                 th.Property("Obsolete", th.BooleanType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
             ),
         ),
         th.Property("XeroTaxCode", th.StringType),
@@ -327,7 +327,7 @@ class SalesOrdersStream(UnleashedStream):
         th.Property("BCSubTotal", th.NumberType),
         th.Property("BCTaxTotal", th.NumberType),
         th.Property("BCTotal", th.NumberType),
-        th.Property("PaymentDueDate", th.StringType),
+        th.Property("PaymentDueDate", th.DateTimeType),
         th.Property("AllocateProduct", th.BooleanType),
         th.Property("SalesOrderGroup", th.StringType),
         th.Property("DeliveryMethod", th.StringType),
@@ -337,7 +337,7 @@ class SalesOrdersStream(UnleashedStream):
                 th.Property("Email", th.StringType),
                 th.Property("FullName", th.StringType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
                 th.Property("Obsolete", th.BooleanType),
             ),
         ),
@@ -345,10 +345,10 @@ class SalesOrdersStream(UnleashedStream):
         th.Property("SourceId", th.StringType),
         th.Property("CreatedBy", th.StringType),
         th.Property("CustomOrderStatus", th.StringType),
-        th.Property("CreatedOn", th.StringType),
+        th.Property("CreatedOn", th.DateTimeType),
         th.Property("LastModifiedBy", th.StringType),
         th.Property("Guid", th.StringType),
-        th.Property("LastModifiedOn", th.StringType),
+        th.Property("LastModifiedOn", th.DateTimeType),
     ).to_dict()
 
 
@@ -356,9 +356,9 @@ class StockOnHandStream(UnleashedStream):
     """Define custom stream."""
 
     name = "stock_on_hand"
-    path = "/StockOnHand/Page/"
+    path = "/StockOnHand"
     primary_keys = ["Guid"]
-    replication_key = None
+    replication_key = "LastModifiedOn"
     records_jsonpath = "$.Items[*]"
 
     schema = th.PropertiesList(
@@ -378,7 +378,7 @@ class StockOnHandStream(UnleashedStream):
         th.Property("AvgCost", th.NumberType),
         th.Property("TotalCost", th.NumberType),
         th.Property("Guid", th.StringType),
-        th.Property("LastModifiedOn", th.StringType),
+        th.Property("LastModifiedOn", th.DateTimeType),
     ).to_dict()
 
 
@@ -386,7 +386,7 @@ class SuppliersStream(UnleashedStream):
     """Define custom stream."""
 
     name = "supplier"
-    path = "/Suppliers/Page/"
+    path = "/Suppliers"
     primary_keys = ["Guid"]
     replication_key = None
     records_jsonpath = "$.Items[*]"
@@ -401,12 +401,12 @@ class SuppliersStream(UnleashedStream):
                 th.Property("CurrencyCode", th.StringType),
                 th.Property("Description", th.StringType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
             ),
         ),
-        th.Property("CreatedOn", th.StringType),
+        th.Property("CreatedOn", th.DateTimeType),
         th.Property("CreatedBy", th.StringType),
-        th.Property("LastModifiedOn", th.StringType),
+        th.Property("LastModifiedOn", th.DateTimeType),
     ).to_dict()
 
 
@@ -416,15 +416,15 @@ class PurchaseOrdersStream(UnleashedStream):
     name = "purchase_orders"
     path = "/PurchaseOrders"
     primary_keys = ["Guid"]
-    replication_key = None
+    replication_key = "LastModifiedOn"
     records_jsonpath = "$.Items[*]"
 
     schema = th.PropertiesList(
         th.Property("OrderNumber", th.StringType),
-        th.Property("OrderDate", th.StringType),
-        th.Property("RequiredDate", th.StringType),
-        th.Property("DeliveryDate", th.StringType),
-        th.Property("CompletedDate", th.StringType),
+        th.Property("OrderDate", th.DateTimeType),
+        th.Property("RequiredDate", th.DateTimeType),
+        th.Property("DeliveryDate", th.DateTimeType),
+        th.Property("CompletedDate", th.DateTimeType),
         th.Property(
             "Supplier",
             th.ObjectType(
@@ -439,14 +439,14 @@ class PurchaseOrdersStream(UnleashedStream):
                 th.Property("CurrencyCode", th.StringType),
                 th.Property("Description", th.StringType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
             ),
         ),
         th.Property("SupplierRef", th.StringType),
         th.Property("Comments", th.StringType),
         th.Property("Printed", th.StringType),
         th.Property("OrderStatus", th.StringType),
-        th.Property("ReceivedDate", th.StringType),
+        th.Property("ReceivedDate", th.DateTimeType),
         th.Property("DeliveryName", th.StringType),
         th.Property("DeliveryStreetAddress", th.StringType),
         th.Property("DeliveryStreetAddress2", th.StringType),
@@ -462,7 +462,7 @@ class PurchaseOrdersStream(UnleashedStream):
         th.Property("Total", th.NumberType),
         th.Property("TotalVolume", th.NumberType),
         th.Property("TotalWeight", th.NumberType),
-        th.Property("SupplierInvoiceDate", th.StringType),
+        th.Property("SupplierInvoiceDate", th.DateTimeType),
         th.Property("BCSubTotal", th.NumberType),
         th.Property("BCTaxTotal", th.NumberType),
         th.Property("BCTotal", th.NumberType),
@@ -480,23 +480,17 @@ class PurchaseOrdersStream(UnleashedStream):
                             th.Property("ProductDescription", th.StringType),
                         ),
                     ),
-                    th.Property("DueDate", th.StringType),
-                    th.Property("DeliveryDate", th.StringType),
+                    th.Property("DueDate", th.DateTimeType),
+                    th.Property("DeliveryDate", th.DateTimeType),
                     th.Property("OrderQuantity", th.NumberType),
                     th.Property("UnitPrice", th.NumberType),
                     th.Property("LineTotal", th.NumberType),
                     th.Property("BCUnitPrice", th.NumberType),
                     th.Property("BCSubTotal", th.NumberType),
                     th.Property("LineTax", th.NumberType),
-                    th.Property("LastModifiedOn", th.StringType),
+                    th.Property("LastModifiedOn", th.DateTimeType),
                     th.Property("DiscountedUnitPrice", th.NumberType),
                     th.Property("DiscountRate", th.NumberType),
-                    th.Property("test", th.StringType),
-                    th.Property("test", th.StringType),
-                    th.Property("test", th.StringType),
-                    th.Property("test", th.StringType),
-                    th.Property("test", th.StringType),
-                    th.Property("test", th.StringType),
                 )
             ),
         ),
@@ -506,12 +500,12 @@ class PurchaseOrdersStream(UnleashedStream):
                 th.Property("WarehouseCode", th.StringType),
                 th.Property("WarehouseName", th.StringType),
                 th.Property("Guid", th.StringType),
-                th.Property("LastModifiedOn", th.StringType),
+                th.Property("LastModifiedOn", th.DateTimeType),
             ),
         ),
         th.Property("DiscountRate", th.NumberType),
-        th.Property("CreatedOn", th.StringType),
+        th.Property("CreatedOn", th.DateTimeType),
         th.Property("LastModifiedBy", th.StringType),
         th.Property("Guid", th.StringType),
-        th.Property("LastModifiedOn", th.StringType),
+        th.Property("LastModifiedOn", th.DateTimeType),
     ).to_dict()
