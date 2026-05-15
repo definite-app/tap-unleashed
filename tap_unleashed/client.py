@@ -5,12 +5,15 @@ import hashlib
 import hmac
 from typing import Any, Dict, Optional
 from datetime import datetime
+from urllib.parse import urlencode
 from pendulum import parse
 
 from memoization import cached
 
 import requests
 from singer_sdk.streams import RESTStream
+
+import logging
 
 
 class UnleashedStream(RESTStream):
@@ -21,23 +24,21 @@ class UnleashedStream(RESTStream):
     records_jsonpath = "$[*]"
     next_page_token_jsonpath = "$.next_page"
 
-    def unleashed_api_get_request(self, url_base, page_number, url_param):
-        # keys
-        unleashed_api_id = self.config.get("api-auth-id")
-        unleashed_api_key = self.config.get("api-auth-signature")
-        # Create url
+    def _build_auth_headers(self, query_string: str) -> dict:
+        api_id = self.config.get("api-auth-id")
+        api_key = self.config.get("api-auth-signature")
         signature = hmac.new(
-            unleashed_api_key.encode("utf-8"), url_param.encode("utf-8"), hashlib.sha256
+            api_key.encode("utf-8"),
+            query_string.encode("utf-8"),
+            hashlib.sha256,
         )
-        auth_token = signature.digest()
-        auth_token64 = base64.b64encode(auth_token)
-        headers = {
+        auth_token64 = base64.b64encode(signature.digest())
+        return {
             "Accept": "application/json",
-            "api-auth-id": unleashed_api_id,
+            "api-auth-id": api_id,
             "api-auth-signature": auth_token64,
             "Content-Type": "application/json",
         }
-        return headers
 
     @cached
     def get_starting_time(self, context):
@@ -51,9 +52,11 @@ class UnleashedStream(RESTStream):
         headers = {}
         if "user_agent" in self.config:
             headers["User-Agent"] = self.config.get("user_agent")
-        url_base = "Products/Page"
-        unleashed_header = self.unleashed_api_get_request(url_base, 1, "")
-        headers.update(unleashed_header)
+        # `_signed_query_string` is set by `get_url_params`, which the SDK
+        # invokes before `http_headers` inside `prepare_request`. The HMAC must
+        # be computed over the exact query string sent, or Unleashed returns 403.
+        query_string = getattr(self, "_signed_query_string", "")
+        headers.update(self._build_auth_headers(query_string))
         return headers
 
     def get_next_page_token(
@@ -80,12 +83,16 @@ class UnleashedStream(RESTStream):
         """Return a dictionary of values to be used in URL parameterization."""
         params: dict = {}
         start_date = self.get_starting_time(context)
-        # if self.replication_key and start_date:
-        #     params["modifiedSince"] = start_date.strftime("%Y-%m-%d")
+        if self.replication_key and start_date:
+            params["modifiedSince"] = start_date.strftime("%Y-%m-%d")
         if next_page_token:
             self.path = "/".join(self.path.split("/")[:2]) + "/Page/" + str(next_page_token)
         else:
             self.path = self.path + "/Page/1"
+        # Must match what `requests` puts after `?` in the final URL, so the
+        # HMAC computed in `http_headers` matches what the server sees.
+        self._signed_query_string = urlencode(params)
+        logging.warning(f"Params: {params}")
         return params
 
     def get_datetime_keys(self, schema):
